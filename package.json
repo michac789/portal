@@ -8,10 +8,10 @@
     "portal_build": "cross-env NODE_ENV=portalbuild ROOT_DIR=./portal_build npx electron ./portal_build/main.js",
     "portal-dev": "cross-env NODE_ENV=development npx electron ./src/app",
     "portal-prod": "npx electron ./src/app",
-    "build:dev": "chmod +x setup.sh && . ./setup.sh",
-    "build:dev-win": "setup.sh",
-    "build:prod": "chmod +x build-electron.sh && . ./build-electron.sh",
-    "build:prod-win": "build-electron.sh",
+    "build:dev": "node init && chmod +x setup.sh && . ./setup.sh",
+    "build:dev-win": "node init && setup.sh",
+    "build:prod": "node init && chmod +x build-electron.sh && . ./build-electron.sh",
+    "build:prod-win": "node init && build-electron.sh",
     "postinstall": "electron-builder install-app-deps",
     "pack": "set DEBUG=electron-builder electron-builder --dir",
     "dist": "electron-builder"
@@ -20,7 +20,7 @@
     "asar": false,
     "appId": "com.electron.datatureportal",
     "productName": "Portal",
-    "copyright": "Copyright © 2021 Datature",
+    "copyright": "Copyright \u00a9 2021 Datature",
     "directories": {
       "output": "./application",
       "app": "./src/app"
